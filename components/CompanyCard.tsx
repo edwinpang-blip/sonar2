@@ -96,11 +96,13 @@ export function CompanyCard({ company, variant = "stack", className }: CompanyCa
     );
   }
 
-  // Default: full stack card
+  // Default: full stack card. Renders as the body of a parent "stage" container
+  // (no own border / shadow / rounded corners — parent provides those so card
+  // and action bar fuse into one elevated surface).
   return (
     <article
       className={cn(
-        "flex h-full flex-col overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-sm",
+        "flex h-full flex-col overflow-hidden",
         className,
       )}
     >

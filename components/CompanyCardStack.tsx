@@ -151,29 +151,58 @@ export function CompanyCardStack() {
         />
       ) : (
         <div className="space-y-3">
-          <div className="relative">
-            <AnimatePresence mode="popLayout" initial={false}>
-              <motion.div
-                key={current!.id}
-                initial={{ opacity: 0, y: 12, scale: 0.98 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={{ opacity: 0, y: -12, scale: 0.98 }}
-                transition={{ duration: 0.22, ease: [0.32, 0.72, 0, 1] }}
-              >
-                <CompanyCard company={current!} />
-              </motion.div>
-            </AnimatePresence>
-          </div>
+          {/* The "stage" — card + action bar fused into one elevated surface,
+              with a soft radial halo behind that suggests the surface is lit
+              from above. */}
+          <div className="relative isolate">
+            {/* Halo backdrop — pure CSS radial gradient, sits behind the stage. */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -inset-x-12 -inset-y-10 -z-10"
+              style={{
+                background:
+                  "radial-gradient(60% 55% at 50% 35%, rgba(255,255,255,0.95), rgba(255,255,255,0) 70%)",
+              }}
+            />
 
-          <CardActionBar
-            companyId={current!.id}
-            onPass={handlePass}
-            onSave={handleSave}
-            onRequestIntro={handleRequestIntro}
-            isSaved={saved.includes(current!.id)}
-            isRequested={requested.includes(current!.id)}
-            disabled={!hydrated}
-          />
+            {/* The stage itself. Two-layer shadow (tight + wide soft) for floating feel. */}
+            <div
+              className="overflow-hidden rounded-2xl bg-white ring-1 ring-neutral-200/80"
+              style={{
+                boxShadow:
+                  "0 1px 2px rgba(15, 23, 42, 0.04), 0 24px 48px -12px rgba(15, 23, 42, 0.14)",
+              }}
+            >
+              <AnimatePresence mode="popLayout" initial={false}>
+                <motion.div
+                  key={current!.id}
+                  initial={{ opacity: 0, y: 12, scale: 0.98 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, y: -12, scale: 0.98 }}
+                  transition={{ duration: 0.22, ease: [0.32, 0.72, 0, 1] }}
+                >
+                  <CompanyCard company={current!} />
+                </motion.div>
+              </AnimatePresence>
+
+              {/* Pedestal: subtly different surface tone + hairline divider so the
+                  action bar reads as the "footer" of the card, not a separate row. */}
+              <div className="border-t border-neutral-200/80 bg-neutral-50/70 px-4 py-3">
+                <div className="mb-2 text-[10px] font-medium uppercase tracking-wide text-neutral-400">
+                  Your move
+                </div>
+                <CardActionBar
+                  companyId={current!.id}
+                  onPass={handlePass}
+                  onSave={handleSave}
+                  onRequestIntro={handleRequestIntro}
+                  isSaved={saved.includes(current!.id)}
+                  isRequested={requested.includes(current!.id)}
+                  disabled={!hydrated}
+                />
+              </div>
+            </div>
+          </div>
 
           <AnimatePresence>
             {outcome ? (
