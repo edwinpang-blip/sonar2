@@ -151,26 +151,26 @@ export function CompanyCardStack() {
         />
       ) : (
         <div className="space-y-3">
-          {/* The "stage" — card + action bar fused into one elevated surface,
-              with a soft radial halo behind that suggests the surface is lit
-              from above. */}
+          {/* The "stage" — card + action bar fused into one elevated surface.
+              A subtle dark vignette sits behind so the white surface reads
+              brighter than its surroundings, framed by a clear border. */}
           <div className="relative isolate">
-            {/* Halo backdrop — pure CSS radial gradient, sits behind the stage. */}
+            {/* Vignette backdrop — soft darker halo around the stage so white pops. */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -inset-x-12 -inset-y-10 -z-10"
+              className="pointer-events-none absolute -inset-x-10 -inset-y-8 -z-10"
               style={{
                 background:
-                  "radial-gradient(60% 55% at 50% 35%, rgba(255,255,255,0.95), rgba(255,255,255,0) 70%)",
+                  "radial-gradient(55% 50% at 50% 45%, rgba(15, 23, 42, 0.07), rgba(15, 23, 42, 0) 72%)",
               }}
             />
 
-            {/* The stage itself. Two-layer shadow (tight + wide soft) for floating feel. */}
+            {/* The stage itself: clear border, two-layer shadow for floating feel. */}
             <div
-              className="overflow-hidden rounded-2xl bg-white ring-1 ring-neutral-200/80"
+              className="overflow-hidden rounded-2xl border border-neutral-300 bg-white"
               style={{
                 boxShadow:
-                  "0 1px 2px rgba(15, 23, 42, 0.04), 0 24px 48px -12px rgba(15, 23, 42, 0.14)",
+                  "0 1px 2px rgba(15, 23, 42, 0.05), 0 28px 56px -16px rgba(15, 23, 42, 0.18)",
               }}
             >
               <AnimatePresence mode="popLayout" initial={false}>
